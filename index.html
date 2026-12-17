@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ink Q1 2027 实时刷分雷达 · 全链积分池天梯榜 &amp; Kraken Pro 保姆教程</title>
+<style>
+  :root {
+    --bg: #08080f;
+    --card: #11111e;
+    --card-2: #171729;
+    --border: rgba(167, 139, 250, 0.22);
+    --text: #f4f4fb;
+    --muted: #9ca3af;
+    --accent: #7c3aed;
+    --accent-2: #a855f7;
+    --green: #10b981;
+    --amber: #f59e0b;
+    --blue: #38bdf8;
+    --red: #ef4444;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: radial-gradient(circle at 12% 0%, rgba(124,58,237,0.22), transparent 42%),
+                radial-gradient(circle at 88% 12%, rgba(16,185,129,0.11), transparent 38%), var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    padding: 20px 16px 80px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  header {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    margin-bottom: 22px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; }
+  .dot { width: 11px; height: 11px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); }
+  .hdr-right { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .status-pill {
+    font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 999px;
+    background: rgba(16,185,129,0.14); border: 1px solid rgba(16,185,129,0.35); color: #6ee7b7;
+  }
+  .btn-sm {
+    background: var(--card-2); color: var(--text); border: 1px solid var(--border);
+    padding: 6px 13px; border-radius: 999px; cursor: pointer; font-size: 12.5px; font-weight: 600;
+  }
+  .hero {
+    background: linear-gradient(135deg, rgba(124,58,237,0.26), rgba(17,17,30,0.96));
+    border: 1px solid var(--border); border-radius: 22px; padding: 28px; margin-bottom: 22px;
+  }
+  .badge {
+    display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.03em;
+    color: #e9d5ff; background: rgba(124,58,237,0.3); border: 1px solid rgba(168,85,247,0.45);
+    padding: 4px 12px; border-radius: 999px; margin-bottom: 12px;
+  }
+  h1 { font-size: clamp(23px, 3.8vw, 35px); line-height: 1.22; margin-bottom: 10px; }
+  .sub { color: var(--muted); font-size: 14.5px; max-width: 820px; margin-bottom: 18px; }
+  .cta-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .btn-primary {
+    display: inline-block; text-decoration: none; font-weight: 700; font-size: 14px;
+    color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    padding: 12px 20px; border-radius: 12px; box-shadow: 0 8px 24px rgba(124,58,237,0.38);
+  }
+  .btn-vip {
+    display: inline-block; text-decoration: none; font-weight: 700; font-size: 14px;
+    color: #06281e; background: linear-gradient(135deg, #34d399, #10b981);
+    padding: 12px 18px; border-radius: 12px;
+  }
+  .btn-ghost {
+    display: inline-block; text-decoration: none; font-weight: 600; font-size: 14px;
+    color: var(--text); background: var(--card-2); border: 1px solid var(--border);
+    padding: 11px 16px; border-radius: 12px;
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 24px; margin-bottom: 22px;
+  }
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .card h2 { font-size: 19px; margin-bottom: 4px; }
+  .card .desc { color: var(--muted); font-size: 13px; }
+  .callout {
+    background: rgba(245,158,11,0.10); border: 1px solid rgba(245,158,11,0.35);
+    border-radius: 12px; padding: 12px 15px; font-size: 13.5px; color: #fde68a; margin-bottom: 14px;
+  }
+  .filter-row { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip {
+    background: var(--card-2); color: var(--muted); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .chip.active { background: var(--accent); color: #fff; border-color: var(--accent-2); }
+  .ladder { display: grid; gap: 10px; }
+  .pool-row {
+    background: var(--card-2); border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px; padding: 14px 16px;
+  }
+  .pool-row.top { border-color: rgba(16,185,129,0.45); background: rgba(16,185,129,0.06); }
+  .pool-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+  .pool-name { font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pill { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+  .pill.green { background: rgba(16,185,129,0.2); color: #6ee7b7; }
+  .pill.purple { background: rgba(168,85,247,0.22); color: #e9d5ff; }
+  .pill.amber { background: rgba(245,158,11,0.2); color: #fcd34d; }
+  .pill.blue { background: rgba(56,189,248,0.2); color: #7dd3fc; }
+  .bar-bg { height: 9px; background: rgba(255,255,255,0.07); border-radius: 999px; overflow: hidden; margin-bottom: 8px; }
+  .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--green)); }
+  .pool-meta { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 16px; }
+  .tab {
+    background: var(--card-2); color: var(--muted); border: 1px solid var(--border);
+    padding: 9px 14px; border-radius: 10px; cursor: pointer; font-size: 13px; font-weight: 600;
+  }
+  .tab.active { background: var(--accent); color: #fff; border-color: var(--accent-2); }
+  .slider-row { margin-bottom: 16px; }
+  .slider-row label { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  .slider-row label strong { color: var(--text); font-size: 15px; }
+  input[type="range"] { width: 100%; accent-color: var(--accent-2); cursor: pointer; }
+  .plan-out {
+    background: var(--card-2); border: 1px solid rgba(168,85,247,0.3);
+    border-radius: 16px; padding: 20px;
+  }
+  .plan-out h3 { font-size: 16px; margin-bottom: 10px; color: #e9d5ff; }
+  .plan-steps { padding-left: 18px; display: grid; gap: 8px; font-size: 14px; margin-bottom: 14px; }
+  .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 12px; }
+  .kpi { background: var(--card); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 12px; }
+  .kpi .k { font-size: 12px; color: var(--muted); }
+  .kpi .v { font-size: 19px; font-weight: 800; color: var(--green); }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
+  .mini-list { list-style: none; display: grid; gap: 10px; margin-top: 12px; }
+  .mini-list li { background: var(--card-2); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 12px 14px; font-size: 13.5px; }
+  .guide-grid { display: grid; gap: 11px; margin-top: 14px; }
+  details.step {
+    background: var(--card-2); border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 14px; padding: 14px 16px;
+  }
+  details.step summary { cursor: pointer; font-weight: 700; font-size: 15px; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+  details.step summary::after { content: "▾"; color: var(--muted); }
+  details.step[open] summary::after { content: "▴"; }
+  details.step .body { margin-top: 12px; font-size: 13.8px; color: #d1d5db; display: grid; gap: 8px; }
+  details.step .body a { color: #c4b5fd; }
+  .note { color: var(--muted); font-size: 12px; margin-top: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><span class="dot"></span><span data-i18n="brand">Ink Q1 2027 全生态实时刷分雷达</span></div>
+    <div class="hdr-right">
+      <span class="status-pill" id="liveStatus">⏳ 正在同步 Merkl 实时数据…</span>
+      <button class="btn-sm" id="refreshBtn" data-i18n="refresh">刷新实时池子</button>
+      <button class="btn-sm" id="langToggle">EN / 中文</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="badge" data-i18n="badge">2027 Q1 发币 · 50% 生态池（5 亿 INK）· 3% 公售 · 直连 Merkl 实时 API</div>
+    <h1 data-i18n="h1">Ink 全链 10 大积分池实时天梯榜 &amp; Kraken Pro 0.016% 刷分攻略站</h1>
+    <p class="sub" data-i18n="sub">直连 Ink 链（57073）Merkl 实时 API，一页覆盖 Tydro 8 池 + avkBTCx 一鱼四吃 + Kraken Pro 合约 USDT/USDC 0% 转换费刷分 + xStocks 链上盲区 + 官方 12 月最新活动。</p>
+    <div class="cta-row">
+      <a class="btn-primary" href="https://www.kraken.com/sign-up?rfr=pro-web&inviteCode=barykitty" target="_blank" rel="noopener" data-i18n="cta1">注册 Kraken Pro · 永久 20% 手续费减免 + 领 500 分</a>
+      <a class="btn-vip" href="https://t.me/baryziyi" target="_blank" rel="noopener" data-i18n="ctaVip">高频大户 / 工作室专属返佣通道 →</a>
+      <a class="btn-ghost" href="https://app.tydro.com" target="_blank" rel="noopener" data-i18n="cta2">打开 Tydro</a>
+    </div>
+  </section>
+
+  <!-- Section 1: Live All-Pools Radar (Tydro + avkBTCx/savkBTC) -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2 data-i18n="ladderTitle">一、Ink 全链 TydroInkPoints 实时效率天梯榜（每 $1,000 每周产分）</h2>
+        <p class="desc" data-i18n="ladderDesc">直连 Merkl API 实时计算（每日产分 × 7 ÷ 实时 TVL × 1000），包含 Tydro 8 池与 avkBTCx / savkBTC 一鱼四吃隐藏池。</p>
+      </div>
+      <div class="filter-row" id="poolFilters">
+        <button class="chip active" data-filter="points" data-i18n="fPoints">全部产分池（10 个）</button>
+        <button class="chip" data-filter="safe" data-i18n="fSafe">纯存/持币（零爆仓）</button>
+        <button class="chip" data-filter="borrow" data-i18n="fBorrow">仅借币</button>
+        <button class="chip" data-filter="all" data-i18n="fAll">全部池（含纯利息）</button>
+      </div>
+    </div>
+    <div class="callout" data-i18n="boostTip">🔥 <strong>隐藏全局加成</strong>：Ink 钱包持有 ≥ $100 <strong>kBTC / avkBTCx / savkBTC</strong> 立刻触发全钱包 Tydro 积分 <strong>+5%</strong> 加成（≥ $10k 为 +10%），并同步解锁全网仅 <strong>57 人</strong> 持有的 Ink Guild <strong>DeFi Maxi</strong> 稀有角色！</div>
+    <div class="ladder" id="ladderBox"></div>
+  </section>
+
+  <!-- Section 2: Dynamic Strategy Builder (All 6 User Archetypes) -->
+  <section class="card">
+    <h2 data-i18n="genTitle">二、1 秒匹配你的专属最优刷分方案（全币种 · 实时联动）</h2>
+    <p class="desc" data-i18n="genDesc">选你手里现有的资产并拖动本金，自动计算此刻最省钱、最高效的 Ink + Kraken Pro 组合打法。</p>
+    <div class="tabs" id="assetTabs">
+      <button class="tab" data-asset="zero" data-i18n="tZero">🆓 $0 白嫖</button>
+      <button class="tab active" data-asset="usd" data-i18n="tUsd">💵 拿稳定币 U</button>
+      <button class="tab" data-asset="btc" data-i18n="tBtc">₿ 拿 BTC（一鱼四吃）</button>
+      <button class="tab" data-asset="eth" data-i18n="tEth">💎 拿 ETH</button>
+      <button class="tab" data-asset="hype" data-i18n="tHype">🔥 拿 HYPE（一鱼三吃）</button>
+      <button class="tab" data-asset="trader" data-i18n="tTrader">⚡ 合约大户（0.016%）</button>
+    </div>
+    <div class="slider-row" id="amtWrap">
+      <label><span data-i18n="lblAmt">投入资金规模（USD）</span><strong id="amtVal">$5,000</strong></label>
+      <input type="range" id="amt" min="200" max="100000" step="200" value="5000" />
+    </div>
+    <div class="plan-out" id="planOut"></div>
+  </section>
+
+  <!-- Section 3: Kraken Dec 2026 Events + Ecosystem Blind Spots -->
+  <div class="grid-2">
+    <section class="card">
+      <h2 data-i18n="evTitle">三、Kraken 2026 年 12 月最新官方活动（抓紧吃满）</h2>
+      <ul class="mini-list" id="evList"></ul>
+    </section>
+    <section class="card">
+      <h2 data-i18n="trapTitle">四、90% 人踩坑盲区 &amp; 官网明牌防女巫清单</h2>
+      <ul class="mini-list" id="trapList"></ul>
+    </section>
+  </div>
+
+  <!-- Section 4: Full Beginner Step-by-Step Guide -->
+  <section class="card">
+    <h2 data-i18n="tutTitle">五、从 0 开始保姆级全链路教程（注册 → 合约 0.016% → 链上吃满）</h2>
+    <p class="desc" data-i18n="tutDesc">涵盖选区避坑、KYC + 2FA、网页领 500 分、USDT/USDC 0% 转换费刷合约、Tydro/avkBTCx 与 xStocks 链上提币。</p>
+    <div class="guide-grid" id="guideBox"></div>
+    <div class="cta-row" style="margin-top:18px">
+      <a class="btn-primary" href="https://www.kraken.com/sign-up?rfr=pro-web&inviteCode=barykitty" target="_blank" rel="noopener" data-i18n="ctaBottom">立即用专属通道注册（邀请码 barykitty · 20% 永久减免）</a>
+      <a class="btn-vip" href="https://t.me/baryziyi" target="_blank" rel="noopener" data-i18n="ctaVip2">大户 / 工作室单独谈高返佣 → TG @baryziyi</a>
+    </div>
+  </section>
+
+  <p class="note" data-i18n="disc">免责声明：本页直连公开 Merkl API（Ink chainId=57073）实时拉取池子数据，并基于 Kraken / Tydro / Ink 官方文档整理，仅作效率对比参考，不构成投资建议。积分兑换比例尚未官宣，请严格控制借贷 LTV 与合约风险。含推广邀请码 barykitty。</p>
+</div>
+
+<script>
+const REF_URL = "https://www.kraken.com/sign-up?rfr=pro-web&inviteCode=barykitty";
+const MERKL_API = "https://api.merkl.xyz/v4/opportunities?chainId=57073&status=LIVE&items=100";
+
+let livePools = [
+  { name:"Borrow USDG on Tydro", action:"BORROW", tvl:95000, apr:0, dailyPts:28.57 },
+  { name:"Lend kHYPE on Tydro", action:"LEND", tvl:103000, apr:0, dailyPts:28.57 },
+  { name:"Hold avkBTCx (Junior)", action:"HOLD", tvl:416372, apr:0, dailyPts:107.25 },
+  { name:"Hold savkBTC (Senior)", action:"HOLD", tvl:968541, apr:0, dailyPts:142.87 },
+  { name:"Lend USDC on Tydro", action:"LEND", tvl:8100000, apr:4.15, dailyPts:879.24 },
+  { name:"Lend USDG on Tydro", action:"LEND", tvl:716396, apr:0, dailyPts:71.43 },
+  { name:"Lend WETH on Tydro", action:"LEND", tvl:5309919, apr:0, dailyPts:500 },
+  { name:"Lend USD₮0 on Tydro", action:"LEND", tvl:5487141, apr:0, dailyPts:285.71 },
+  { name:"Borrow USD₮0 on Tydro", action:"BORROW", tvl:516533471, apr:0, dailyPts:14151.6 },
+  { name:"Borrow USDC on Tydro", action:"BORROW", tvl:5500743, apr:0, dailyPts:142.86 },
+  { name:"Lend USDe on Tydro", action:"LEND", tvl:563517334, apr:4.75, dailyPts:0 },
+  { name:"Lend EURC on Tydro (Bitwise)", action:"LEND", tvl:1958149, apr:2.00, dailyPts:0 }
+];
+
+let lang = 'zh';
+let curFilter = 'points';
+let curAsset = 'trader';
+let isLiveSynced = false;
+let lastSyncStr = '';
+
+const i18n = {
+  zh: {
+    brand:"Ink Q1 2027 全生态实时刷分雷达", refresh:"刷新实时池子",
+    badge:"2027 Q1 发币 · 50% 生态池（5 亿 INK）· 3% 公售 · 直连 Merkl 实时 API",
+    h1:"Ink 全链 10 大积分池实时天梯榜 & Kraken Pro 0.016% 刷分攻略站",
+    sub:"直连 Ink 链（57073）Merkl 实时 API，一页覆盖 Tydro 8 池 + avkBTCx 一鱼四吃 + Kraken Pro 合约 USDT/USDC 0% 转换费刷分 + xStocks 链上盲区 + 官方 12 月最新活动。",
+    cta1:"注册 Kraken Pro · 永久 20% 减免 + 领 500 分", ctaVip:"高频大户 / 工作室返佣通道 →", cta2:"打开 Tydro",
+    ladderTitle:"一、Ink 全链 TydroInkPoints 实时效率天梯榜（每 $1,000 每周产分）",
+    ladderDesc:"直连 Merkl API 实时计算（每日产分 × 7 ÷ 实时 TVL × 1000），包含 Tydro 8 池与 avkBTCx / savkBTC 一鱼四吃隐藏池。",
+    fPoints:"全部产分池（10 个）", fSafe:"纯存/持币（零爆仓）", fBorrow:"仅借币", fAll:"全部池（含纯利息）",
+    boostTip:"🔥 隐藏全局加成：Ink 钱包持有 ≥ $100 kBTC / avkBTCx / savkBTC 立刻触发全钱包 Tydro 积分 +5% 加成（≥ $10k 为 +10%），并同步解锁全网仅 57 人 持有的 Ink Guild DeFi Maxi 稀有角色！",
+    genTitle:"二、1 秒匹配你的专属最优刷分方案（全币种 · 实时联动）",
+    genDesc:"选你手里现有的资产并拖动本金，自动计算此刻最省钱、最高效的 Ink + Kraken Pro 组合打法。",
+    tZero:"🆓 $0 白嫖", tUsd:"💵 拿稳定币 U", tBtc:"₿ 拿 BTC（一鱼四吃）", tEth:"💎 拿 ETH", tHype:"🔥 拿 HYPE（一鱼三吃）", tTrader:"⚡ 合约大户（0.016%）",
+    lblAmt:"投入资金规模（USD）",
+    evTitle:"三、Kraken 2026 年 12 月最新官方活动（抓紧吃满）",
+    trapTitle:"四、90% 人踩坑盲区 & 官网明牌防女巫清单",
+    tutTitle:"五、从 0 开始保姆级全链路教程（注册 → 合约 0.016% → 链上吃满）",
+    tutDesc:"涵盖选区避坑、KYC + 2FA、网页领 500 分、USDT/USDC 0% 转换费刷合约、Tydro/avkBTCx 与 xStocks 链上提币。",
+    ctaBottom:"立即用专属通道注册（邀请码 barykitty · 20% 永久减免）",
+    ctaVip2:"大户 / 工作室单独谈高返佣 → TG @baryziyi",
+    disc:"免责声明：本页直连公开 Merkl API（Ink chainId=57073）实时拉取池子数据，并基于 Kraken / Tydro / Ink 官方文档整理，仅作效率对比参考，不构成投资建议。积分兑换比例尚未官宣，请严格控制借贷 LTV 与合约风险。含推广邀请码 barykitty。",
+    events:[
+      "🏆 <strong>$100,000 xStocks 交易挑战赛（11/27 → 12/30）</strong>：Kraken Pro 交易任意 xStocks 现货（含 ANTx）按交易量排榜瓜分 10 万刀！",
+      "⚡ <strong>美股/指数永续促销（11/12 → 2027/02/10）</strong>：xStocks / 24/7 纳指（PF_US100USD）/ 商品永续享 <strong>0.02% Maker（折后 0.016%）</strong>！",
+      "🔥 <strong>Kraken Prop 12/15 上新 16 只 24/7 单只美股</strong>：NVIDIA / Tesla / SpaceX / Apple / CoreWeave 双边仅 2bps、最高 10x 杠杆！",
+      "🌍 <strong>12/16 上新 88+ 港股 + 欧/英 xStocks</strong>：一个账户全球交易，支持保证金杠杆 + Ink 链上 EURC Vault 同步上线。"
+    ],
+    traps:[
+      "⚠️ <strong>xStocks 盲区</strong>：官方 12/11 规则明写，放交易所里<strong>不给 xPoints</strong>！必须提到 <strong>Ink 链上</strong>持有 / Veda / Calamari 池才一鱼两吃。",
+      "⚠️ <strong>合约刷分盲区</strong>：入金 <strong>USDT / USDC / USDG 转换费 0%</strong>，直接划入 Multi-M 开仓；<strong>必勾 Post-Only</strong> 避开 0.05% Taker；<strong>API 不计分</strong>！",
+      "⚠️ <strong>Nado 已停分</strong>：Nado 积分已于 11/13 结束锁定，别再去白交手续费；Kraken 提现自 10 月起已不扣分。",
+      "✅ <strong>官网 2027preview 明牌补齐</strong>：用同一 Ink 钱包在 <strong>Uniswap(Ink)</strong> 做 1 笔 Swap + <strong>OpenSea(Ink)</strong> 买 1 笔 $1–$3 NFT + 领 Guild <strong>DeFi Maxi (57人) / Seeker (584人)</strong>！"
+    ]
+  },
+  en: {
+    brand:"Ink Q1 2027 Live Ecosystem Radar", refresh:"Refresh Live API",
+    badge:"Q1 2027 TGE · 50% ECOSYSTEM (500M INK) · 3% PUBLIC SALE · LIVE MERKL API",
+    h1:"Ink All-10 Live Points Pool Ladder & Kraken Pro 0.016% Farming Playbook",
+    sub:"Direct Ink (57073) Merkl live API ranking across Tydro 8 pools + avkBTCx 4x-dip + Kraken Pro 0% USDT/USDC futures margin + xStocks onchain xPoints.",
+    cta1:"Join Kraken Pro · 20% Lifetime Fee Discount + 500 Pts", ctaVip:"Whale / Studio VIP Rebates →", cta2:"Open Tydro",
+    ladderTitle:"1. Ink Live TydroInkPoints Efficiency Ladder (Points / $1,000 / Week)",
+    ladderDesc:"Computed live from Merkl API (Daily Points × 7 ÷ Live TVL × 1000) across Tydro & Avant avkBTCx pools.",
+    fPoints:"All Points Pools (10)", fSafe:"Supply/Hold Only (Zero Liq)", fBorrow:"Borrow Only", fAll:"All Pools (+Pure APR)",
+    boostTip:"🔥 Hidden Global Boost: Holding ≥ $100 kBTC / avkBTCx / savkBTC on Ink unlocks +5% global Tydro points (+10% at $10k) AND the ultra-rare DeFi Maxi Guild role (only 57 holders)!",
+    genTitle:"2. 1-Click Personalized Playbook (Synced to Live Pool Data)",
+    genDesc:"Select your asset and capital size to compute the highest-efficiency live strategy.",
+    tZero:"🆓 $0 Free", tUsd:"💵 Stables (U)", tBtc:"₿ BTC (4x-Dip)", tEth:"💎 ETH", tHype:"🔥 HYPE (3x-Dip)", tTrader:"⚡ Perps (0.016%)",
+    lblAmt:"Capital Size (USD)",
+    evTitle:"3. Live Kraken Dec 2026 Official Promotions",
+    trapTitle:"4. Top Blind Spots & Official 2027preview Checklist",
+    tutTitle:"5. Complete Beginner Step-by-Step Guide (Signup → 0.016% Perps → Onchain)",
+    tutDesc:"Covers KYC + 2FA, +500 free web claim, 0% conversion USDT/USDC Multi-M perps, Tydro/avkBTCx, and xStocks on Ink.",
+    ctaBottom:"Register Kraken Pro Now (Code: barykitty · 20% Lifetime Discount)",
+    ctaVip2:"High-Volume / Studio Rebates → TG @baryziyi",
+    disc:"Disclaimer: Live data pulled from public Merkl API (chainId=57073) & Kraken/Tydro docs. Informational only, not financial advice. Contains referral code barykitty.",
+    events:[
+      "🏆 <strong>$100,000 xStocks Trading Challenge (Nov 27 – Dec 30)</strong>: Trade xStocks spot on Kraken Pro (incl. ANTx) to share $100K!",
+      "⚡ <strong>Stock/Index Perps Promo (Nov 12 – Feb 10, 2027)</strong>: 0.02% Maker (<strong>0.016%</strong> with barykitty) on xStocks, Indices (PF_US100USD) & Commodities!",
+      "🔥 <strong>Kraken Prop: 16 Single Stocks 24/7 (Dec 15)</strong>: NVDA, TSLA, SpaceX, AAPL, CoreWeave at 2bps per side, up to 10x leverage.",
+      "🌍 <strong>Dec 16 Launch: 88+ HK, EU & UK xStocks</strong> + new margin pairs + Ink EURC Vault (Bitwise/Veda)."
+    ],
+    traps:[
+      "⚠️ <strong>xStocks Blind Spot</strong>: Per Dec 11 official FAQ, holding xStocks on CEX earns <strong>0 xPoints</strong> — withdraw to <strong>Ink</strong> (wallet / Veda / Calamari)!",
+      "⚠️ <strong>Perps Farming Rules</strong>: <strong>USDT/USDC/USDG have 0% conversion fee</strong> in Multi-M; always tick <strong>Post-Only</strong> (0.016% vs 0.05% Taker); <strong>API trades excluded</strong>!",
+      "⚠️ <strong>Nado Points Ended</strong> Nov 13. Kraken Pro withdrawals no longer deduct points since Oct 2026.",
+      "✅ <strong>Official 2027preview Apps</strong>: 1 swap on <strong>Uniswap(Ink)</strong> + 1 cheap NFT on <strong>OpenSea(Ink)</strong> + claim Guild <strong>DeFi Maxi (57) & Seeker (584)</strong>!"
+    ]
+  }
+};
+
+function fmtUsd(n) {
+  if (n >= 1e9) return '$' + (n/1e9).toFixed(2) + 'B';
+  if (n >= 1e6) return '$' + (n/1e6).toFixed(2) + 'M';
+  if (n >= 1e3) return '$' + (n/1e3).toFixed(1) + 'K';
+  return '$' + Math.round(n);
+}
+
+function ptsPer1kWeek(p) {
+  if (!p.tvl || p.tvl <= 0 || !p.dailyPts) return 0;
+  return (p.dailyPts * 7 / p.tvl) * 1000;
+}
+
+function findPool(keyword, action) {
+  return livePools.find(p => p.name.toLowerCase().includes(keyword) && (!action || p.action === action));
+}
+
+async function fetchLiveMerkl() {
+  const st = document.getElementById('liveStatus');
+  st.textContent = lang==='zh' ? '⏳ 正在同步 Merkl 实时数据…' : '⏳ Syncing live Merkl API…';
+  try {
+    const res = await fetch(MERKL_API);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const arr = await res.json();
+    const parsed = arr
+      .map(x => {
+        const bks = (x.rewardsRecord && x.rewardsRecord.breakdowns) || [];
+        let dailyPts = 0;
+        bks.forEach(b => {
+          if (b.token && b.token.symbol === 'TydroInkPoints') dailyPts += Number(b.value || 0);
+        });
+        const isTydro = (x.name || '').toLowerCase().includes('tydro');
+        if (!isTydro && dailyPts <= 0) return null;
+        return {
+          name: (x.name || '').trim(),
+          action: x.action || 'LEND',
+          tvl: Number(x.tvl || 0),
+          apr: Number(x.apr || 0),
+          dailyPts
+        };
+      })
+      .filter(Boolean);
+    if (parsed.length > 0) {
+      livePools = parsed;
+      isLiveSynced = true;
+      lastSyncStr = new Date().toLocaleTimeString();
+      st.textContent = (lang==='zh' ? '● Merkl 实时同步成功 · ' : '● LIVE Merkl Synced · ') + lastSyncStr;
+    }
+  } catch (e) {
+    st.textContent = lang==='zh' ? '● 已载入 12/17 实盘快照（点击刷新重试）' : '● Snapshot Loaded (Click Refresh)';
+  }
+  renderLadder();
+  renderPlan();
+}
+
+function renderLadder() {
+  let list = livePools.map(p => ({ ...p, rate: ptsPer1kWeek(p) }));
+  if (curFilter === 'points') list = list.filter(p => p.dailyPts > 0);
+  else if (curFilter === 'safe') list = list.filter(p => p.action !== 'BORROW' && p.dailyPts > 0);
+  else if (curFilter === 'borrow') list = list.filter(p => p.action === 'BORROW' && p.dailyPts > 0);
+  list.sort((a, b) => (b.rate - a.rate) || (b.apr - a.apr));
+
+  const maxRate = Math.max(...list.map(x => x.rate), 0.01);
+  const medals = ['🥇','🥈','🥉'];
+  document.getElementById('ladderBox').innerHTML = list.map((p, i) => {
+    const pct = p.rate > 0 ? Math.max(4, Math.round((p.rate / maxRate) * 100)) : 2;
+    const isTop = i < 4 && p.rate > 0;
+    const actBadge = p.action === 'BORROW'
+      ? `<span class="pill amber">${lang==='zh'?'借币 BORROW':'BORROW'}</span>`
+      : p.action === 'HOLD'
+      ? `<span class="pill blue">${lang==='zh'?'持币一鱼四吃 HOLD':'4x-DIP HOLD'}</span>`
+      : `<span class="pill green">${lang==='zh'?'存币 LEND':'LEND'}</span>`;
+    const aprBadge = p.apr > 0 ? `<span class="pill purple">+${p.apr.toFixed(2)}% APR</span>` : '';
+    const rightTxt = p.rate > 0
+      ? `${p.rate.toFixed(2)} ${lang==='zh'?'分 / $1,000 / 周':'pts / $1k / wk'}`
+      : `${p.apr.toFixed(2)}% ${lang==='zh'?'纯利息（无积分）':'APR (No Pts)'}`;
+    return `
+      <div class="pool-row ${isTop ? 'top' : ''}">
+        <div class="pool-top">
+          <div class="pool-name">${medals[i] || '#'+(i+1)} ${p.name} ${actBadge} ${aprBadge}</div>
+          <div style="font-weight:800;font-size:15px;color:${isTop?'#6ee7b7':(p.rate>0?'#f4f4fb':'#9ca3af')}">${rightTxt}</div>
+        </div>
+        <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
+        <div class="pool-meta">
+          <span>${lang==='zh'?'实时 TVL':'Live TVL'}: <strong>${fmtUsd(p.tvl)}</strong></span>
+          <span>${lang==='zh'?'每周总发分':'Weekly Budget'}: <strong>${Math.round(p.dailyPts*7).toLocaleString()} pts</strong> (${p.dailyPts.toFixed(1)}/day)</span>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function renderPlan() {
+  const amt = +document.getElementById('amt').value;
+  document.getElementById('amtVal').textContent = '$' + amt.toLocaleString();
+  document.getElementById('amtWrap').style.display = curAsset === 'zero' ? 'none' : 'block';
+
+  const pUsdc = findPool('usdc', 'LEND') || { tvl:8100000, dailyPts:879.24, apr:4.15 };
+  const pUsdg = findPool('usdg', 'LEND') || { tvl:716396, dailyPts:71.43, apr:0 };
+  const pWeth = findPool('weth', 'LEND') || { tvl:5309919, dailyPts:500, apr:0 };
+  const pKhype = findPool('khype', 'LEND') || { tvl:103000, dailyPts:28.57, apr:0 };
+  const pBUsdg = findPool('usdg', 'BORROW') || { tvl:95000, dailyPts:28.57, apr:0 };
+  const pAvk = findPool('avkbtcx', 'HOLD') || { tvl:416372, dailyPts:107.25, apr:0 };
+
+  let title='', steps=[], kpis=[];
+  if (curAsset === 'zero') {
+    title = lang==='zh' ? '🆓 $0 零本金白嫖路线（每天 30 秒，0 风险）' : '🆓 $0 Free Tier (30s/day, Zero Risk)';
+    steps = lang==='zh' ? [
+      '用专属邀请码 <strong>barykitty</strong> 注册 Kraken Pro 并完成 KYC + 2FA（锁定 20% 永久减免 + Kraken Drops & 3% 公售资格）。',
+      '每天打开 Kraken Pro 网页版 → Rewards → Ink Points → Claim（首访白拿 +500 分，提现不扣分）。',
+      '紧盯 Boosts 栏的零门槛/手机端小额送分任务。'
+    ] : [
+      'Sign up with code <strong>barykitty</strong>, pass KYC + 2FA (20% lifetime fee discount + Kraken Drops & 3% Public Sale eligibility).',
+      'Visit Kraken Pro Web → Rewards → Ink Points → Claim daily (+500 welcome pts).',
+      'Watch Boosts tab for zero/low-cost flat point tasks.'
+    ];
+    kpis = [
+      {k: lang==='zh'?'启动成本':'Capital', v:'$0'},
+      {k: lang==='zh'?'首日保底分':'Day-1 Points', v:'+500 pts'},
+      {k: lang==='zh'?'核心资格':'Key Upside', v: lang==='zh'?'空投 + 3% 公售':'Drops + 3% Sale'}
+    ];
+  } else if (curAsset === 'usd') {
+    const rUsdc = ptsPer1kWeek(pUsdc), rUsdg = ptsPer1kWeek(pUsdg);
+    const best = rUsdc >= rUsdg ? 'USDC' : 'USDG';
+    const bestRate = Math.max(rUsdc, rUsdg);
+    const deploy = amt * 0.7;
+    const wkPts = (deploy / 1000) * bestRate;
+    title = lang==='zh'
+      ? `💵 $${amt.toLocaleString()} 稳定币实时最优解：存 ${best}（零爆仓 + ${pUsdc.apr.toFixed(2)}% 利息）+ 30% 合约 0.016% 刷分`
+      : `💵 $${amt.toLocaleString()} Stables Optimal: Supply ${best} + 30% in 0.016% Perps`;
+    steps = lang==='zh' ? [
+      `把 $${Math.round(deploy).toLocaleString()} 存入 Tydro <strong>${best} 池</strong>（此刻每 $1k 产 <strong>${bestRate.toFixed(2)} 分/周</strong>${best==='USDC'?' + '+pUsdc.apr.toFixed(2)+'% 现金年化':''}，零爆仓！）。`,
+      `留 $${Math.round(amt*0.3).toLocaleString()} USDT/USDC 直接划入 Kraken Pro Multi-M 钱包（<strong>0% 转换费、0.5% Haircut</strong>），在 2x Boost 周挂 Post-Only 合约 Maker（<strong>0.016%</strong>）。`,
+      `额外拿 $110 买 kBTC 放 Ink 钱包直接激活全钱包 Tydro <strong>+5% 加成</strong> + 57 人 DeFi Maxi 角色！`
+    ] : [
+      `Supply $${Math.round(deploy).toLocaleString()} in Tydro <strong>${best}</strong> (${bestRate.toFixed(2)} pts/$1k/wk${best==='USDC'?' + '+pUsdc.apr.toFixed(2)+'% APR':''}, zero liquidation).`,
+      `Keep $${Math.round(amt*0.3).toLocaleString()} USDT/USDC in Kraken Pro Multi-M (<strong>0% conversion fee</strong>) for 0.016% Post-Only Maker during 2x Boosts.`,
+      `Hold $110 kBTC on Ink for +5% global Tydro Boost + 57-holder DeFi Maxi Guild role!`
+    ];
+    kpis = [
+      {k: lang==='zh'?'此刻最优稳定币池':'Live Best Pool', v: 'Lend ' + best},
+      {k: lang==='zh'?'预计每周产分':'Weekly Tydro Pts', v: wkPts.toFixed(1) + ' pts'},
+      {k: lang==='zh'?'现金年化':'Live Cash APR', v: (best==='USDC'?pUsdc.apr:pUsdg.apr).toFixed(2) + '%'}
+    ];
+  } else if (curAsset === 'btc') {
+    const rAvk = ptsPer1kWeek(pAvk);
+    const boost = amt >= 10000 ? 1.10 : 1.05;
+    const wkPts = (amt / 1000) * rAvk * boost;
+    title = lang==='zh' ? `₿ $${amt.toLocaleString()} BTC 封神「一鱼四吃」：持有 avkBTCx（零爆仓 + 全局 ${amt>=10000?'+10%':'+5%'} Boost）` : `₿ $${amt.toLocaleString()} BTC 4x-Dip: Hold avkBTCx (Zero Liq + ${amt>=10000?'+10%':'+5%'} Boost)`;
+    steps = lang==='zh' ? [
+      `从 Kraken 提 BTC 选 <strong>Ink 网络</strong>（1:1 变 <strong>kBTC</strong>），换成/持有 <strong>avkBTCx</strong>（TVL 仅 ${fmtUsd(pAvk.tvl)}，零爆仓！）。`,
+      `单持 avkBTCx 每 $1,000 每周即产 <strong>${rAvk.toFixed(2)} 分</strong>（比存 USDC/USDG/WETH 高 2.5 倍！），同时享 Avant 原生 BTC 收益。`,
+      `官方论坛确认 avkBTCx 计入 kBTC Holder：自动激活全钱包 <strong>+${amt>=10000?'10':'5'}% 全局 Tydro Boost</strong> + 解锁全网仅 <strong>57 人</strong> 的 Guild <strong>DeFi Maxi</strong> 稀有角色！`
+    ] : [
+      `Withdraw BTC via Kraken on <strong>Ink</strong> (1:1 <strong>kBTC</strong>) and hold <strong>avkBTCx</strong> (TVL ${fmtUsd(pAvk.tvl)}, zero liquidation!).`,
+      `Earns <strong>${rAvk.toFixed(2)} TydroInkPoints/$1k/wk</strong> (2.5x USDC/WETH) + native Avant BTC yield.`,
+      `Counts as kBTC Holder: unlocks <strong>+${amt>=10000?'10':'5'}% global Tydro Boost</strong> + 57-holder <strong>DeFi Maxi</strong> Guild role!`
+    ];
+    kpis = [
+      {k: lang==='zh'?'预计每周产分(含加成)':'Weekly Pts (Boosted)', v: wkPts.toFixed(1) + ' pts'},
+      {k: lang==='zh'?'全钱包全局加成':'Global Tydro Boost', v: '+' + (amt>=10000?'10%':'5%')},
+      {k: lang==='zh'?'爆仓风险':'Liq Risk', v: lang==='zh'?'0%（纯持币）':'0% (Hold Only)'}
+    ];
+  } else if (curAsset === 'eth') {
+    const rWeth = ptsPer1kWeek(pWeth);
+    const wkPts = (amt / 1000) * rWeth;
+    title = lang==='zh' ? `💎 $${amt.toLocaleString()} ETH 最优方案：Tydro WETH 存币 + 可选低 LTV 借 USDG` : `💎 $${amt.toLocaleString()} ETH Plan: Tydro WETH Supply + Optional Low-LTV USDG`;
+    steps = lang==='zh' ? [
+      `从 Kraken 提 ETH（Ink 网络，Gas 极低）存入 Tydro <strong>WETH 池</strong>，此刻每 $1,000 每周产 <strong>${rWeth.toFixed(2)} 分</strong>。`,
+      `进阶一鱼两吃：安全借 ≤35% LTV（约 $${Math.round(amt*0.35).toLocaleString()} USDG）吃 #1 借 USDG 分（${ptsPer1kWeek(pBUsdg).toFixed(2)} 分/$1k），再把 USDG 划回 Kraken Pro Multi-M 当 0% 转换费保证金！`,
+      `钱包放 $110 kBTC 激活全钱包 +5% Boost + 57 人 DeFi Maxi 角色。`
+    ] : [
+      `Withdraw ETH via Kraken on Ink and supply in Tydro <strong>WETH</strong> (${rWeth.toFixed(2)} pts/$1k/wk).`,
+      `Optional: Borrow ≤35% LTV (~$${Math.round(amt*0.35).toLocaleString()} USDG) for #1 Borrow USDG points and send USDG to Kraken Pro Multi-M.`,
+      `Hold $110 kBTC on Ink for +5% global Tydro Boost.`
+    ];
+    kpis = [
+      {k: lang==='zh'?'每周 WETH 存币分':'Weekly WETH Pts', v: wkPts.toFixed(1) + ' pts'},
+      {k: lang==='zh'?'WETH 实时 TVL':'Live WETH TVL', v: fmtUsd(pWeth.tvl)},
+      {k: lang==='zh'?'安全可借 USDG':'Safe Borrow USDG', v: '$' + Math.round(amt*0.35).toLocaleString()}
+    ];
+  } else if (curAsset === 'hype') {
+    const borrow = amt * 0.38;
+    const sPts = (pKhype.dailyPts * 7) * (amt / (pKhype.tvl + amt));
+    const bPts = (pBUsdg.dailyPts * 7) * (borrow / (pBUsdg.tvl + borrow));
+    const wkCost = borrow * 0.0653 / 52;
+    title = lang==='zh' ? `🔥 $${amt.toLocaleString()} HYPE 王者一鱼三吃：同时霸榜前 2 名（存 kHYPE + 借 USDG）` : `🔥 $${amt.toLocaleString()} HYPE 3x-Dip: Stack #1 Borrow USDG + #2 Lend kHYPE`;
+    steps = lang==='zh' ? [
+      `HYPE 充进 Kraken → 提现选 <strong>Ink 网络</strong>，官方 1:1 零桥费自动变 <strong>kHYPE</strong>（首次先测 1 个 HYPE）。`,
+      `存入 Tydro kHYPE 池（TVL 仅 ${fmtUsd(pKhype.tvl)}），开 E-Mode 安全借 <strong>38% LTV（约 $${Math.round(borrow).toLocaleString()} USDG）</strong>，清算线 72%，扛住暴跌 47%！`,
+      `借出的 USDG 转回 Kraken Pro Multi-M（0% 转换费）打 0.016% Post-Only 合约刷分，再放 $110 kBTC 叠 +5% 全局加成！`
+    ] : [
+      `Deposit HYPE to Kraken → withdraw on <strong>Ink</strong> for 1:1 <strong>kHYPE</strong> (zero bridge fee; test 1 HYPE first).`,
+      `Supply on Tydro (TVL ${fmtUsd(pKhype.tvl)}), enable E-Mode, borrow <strong>38% LTV (~$${Math.round(borrow).toLocaleString()} USDG)</strong> — survives -47% drop.`,
+      `Send USDG to Kraken Pro Multi-M (0% conversion fee) for 0.016% Post-Only Maker + hold $110 kBTC for +5% Boost.`
+    ];
+    kpis = [
+      {k: lang==='zh'?'预计每周总分':'Est. Weekly Pts', v: (sPts+bPts).toFixed(1) + ' pts'},
+      {k: lang==='zh'?'预估单分成本':'Est. Cost / Pt', v: '$' + (wkCost/Math.max(sPts+bPts,0.01)).toFixed(2)},
+      {k: lang==='zh'?'下跌安全垫':'Drop Buffer', v: '-47.2%'}
+    ];
+  } else {
+    const vol = amt * 40;
+    const makerFee = vol * 0.00016;
+    const takerFee = vol * 0.0005;
+    const spotFee = vol * 0.004;
+    title = lang==='zh' ? `⚡ $${amt.toLocaleString()} 合约大户刷分方案：USDT/USDC 0% 转换费直入 Multi-M + Post-Only 0.016%` : `⚡ $${amt.toLocaleString()} Perps Plan: 0% Conversion USDT/USDC Multi-M + 0.016% Post-Only`;
+    steps = lang==='zh' ? [
+      `充入 <strong>USDT / USDC / USDG</strong> 无需换美元！站内 0 手续费划入 <strong>Futures Multi-M 钱包</strong>（USDT/USDC Haircut 仅 <strong>0.50%</strong>，转换费 <strong>0%</strong>）。`,
+      `只做 <strong>BTC/USD（PF_XBTUSD）</strong>、<strong>ETH/USD（PF_ETHUSD）</strong> 或 11/12–2/10 促销期的 <strong>24/7 美股/纳指永续（PF_US100USD）</strong>，下单<strong>必勾 Post-Only</strong>，叠 barykitty 20% 减免低至 <strong>0.016%</strong>（比现货省 25 倍，比误吃 Taker 省 3 倍）！`,
+      `严记：<strong>API 交易不计 Ink Points</strong>，务必网页/App 下单，并把预算集中打在 <strong>2x Boost 翻倍周</strong>；月交易量大直接找 <a href="https://t.me/baryziyi" target="_blank" style="color:#6ee7b7">TG @baryziyi</a> 谈专属高返佣！`
+    ] : [
+      `Deposit <strong>USDT / USDC / USDG</strong> — no need to swap to USD! Transfer free to <strong>Futures Multi-M</strong> (0.50% Haircut, <strong>0% conversion fee</strong>).`,
+      `Trade <strong>BTC/USD</strong>, <strong>ETH/USD</strong>, or promo <strong>24/7 Stock/Index Perps (PF_US100USD)</strong> with <strong>Post-Only ticked</strong> → <strong>0.016%</strong> net fee (25x cheaper than Spot!).`,
+      `Remember: <strong>API trades don't earn Ink Points</strong>. Concentrate volume in 2x Boost weeks; high-volume studios DM <a href="https://t.me/baryziyi" target="_blank" style="color:#6ee7b7">TG @baryziyi</a>!`
+    ];
+    kpis = [
+      {k: lang==='zh'?'40x 周转交易量':'40x Volume', v: '$' + vol.toLocaleString()},
+      {k: lang==='zh'?'折后 Post-Only 费':'Net Maker (0.016%)', v: '$' + makerFee.toFixed(0)},
+      {k: lang==='zh'?'比现货省下':'Saved vs Spot', v: '$' + (spotFee-makerFee).toFixed(0)}
+    ];
+  }
+
+  document.getElementById('planOut').innerHTML = `
+    <h3>${title}</h3>
+    <ol class="plan-steps">${steps.map(s=>`<li>${s}</li>`).join('')}</ol>
+    <div class="kpi-row">${kpis.map(x=>`<div class="kpi"><div class="k">${x.k}</div><div class="v">${x.v}</div></div>`).join('')}</div>
+  `;
+}
+
+function renderGuides() {
+  const zhSteps = [
+    { t:"第 1 步：0 基础注册海妖 Kraken Pro（避开选区坑 + 永久 20% 减免）", b:`<p>1. 打开专属减免通道（自动绑定邀请码 <strong>barykitty</strong>，永久享 <strong>20% 手续费减免</strong>）：<a href="${REF_URL}" target="_blank">注册 Kraken Pro →</a></p><p>2. <strong>重要避坑</strong>：按真实居住地选区（选完无法改），<strong>严禁一人多区双开</strong>防风控封号。</p><p>3. 完成实名 KYC（身份证/护照 + 人脸/地址证明 + 问卷）并开启 2FA——锁定 <strong>Kraken Drops</strong> 分发与 <strong>3% 公售</strong>资格。</p>` },
+    { t:"第 2 步：30 秒网页白领 +500 欢迎分", b:`<p>电脑打开 <strong>pro.kraken.com</strong> → <strong>Rewards → Ink Points → Claim</strong>（首访 +500 分，每天免费领；提现自 10 月起已不扣分；API 交易不计分）。</p>` },
+    { t:"第 3 步：USDT / USDC 0% 转换费低磨损刷永续合约（0.016%）", b:`<p>1. 充入 USDT / USDC / USDG，站内 0 费率划入 <strong>Futures Multi-M</strong> 钱包（转换费 0%，Haircut 仅 0.5%）。</p><p>2. 选 <strong>BTC/USD</strong>、<strong>ETH/USD</strong> 或 <strong>24/7 美股指数永续</strong>，下单<strong>必勾 Post-Only</strong>，享 0.016% 折后费率，集中打 2x Boost 周。</p>` },
+    { t:"第 4 步：链上 Tydro / avkBTCx 一鱼多吃 + 激活 +5% 全局加成", b:`<p>1. 从 Kraken 提 $5–$10 ETH（选 <strong>Ink 网络</strong>）当 Gas；再按上方实时天梯榜存入最优池（如 <strong>USDC + 4.15% APR</strong>、<strong>kHYPE → USDG</strong> 或 <strong>avkBTCx</strong>）。</p><p>2. 在 Kraken 买 <strong>$110 BTC 提至 Ink（变 kBTC）</strong>放钱包，立刻解锁全钱包 <strong>Tydro +5% Boost</strong> + 全网仅 57 人的 Guild <strong>DeFi Maxi</strong> 角色！</p>` },
+    { t:"第 5 步：提 xStocks 到 Ink 链拿 xPoints + 官网明牌应用留痕", b:`<p>1. <strong>xStocks 避坑</strong>：站内干放不给 xPoints，买小额 SPYx 等<strong>提到 Ink 链上</strong>（钱包持有 / Veda / Calamari）才一鱼两吃！</p><p>2. 用同一 Ink 钱包在 <strong>Uniswap (Ink)</strong> 做 1 笔 Swap + <strong>OpenSea (Ink)</strong> 交互 1 笔 $1–$3 NFT + 领 Guild <strong>Seeker</strong> 角色（584 人），全生态权重拉满。</p>` }
+  ];
+  const enSteps = [
+    { t:"Step 1: Register Kraken Pro (20% Lifetime Discount + KYC)", b:`<p>1. Register via <a href="${REF_URL}" target="_blank">exclusive link (code: barykitty)</a> for 20% lifetime fee discount.</p><p>2. Choose your real country of residence (cannot change later; never multi-region double account). Pass KYC + 2FA to qualify for Kraken Drops & 3% Public Sale.</p>` },
+    { t:"Step 2: Claim +500 Free Welcome Ink Points (30s)", b:`<p>Open <strong>pro.kraken.com</strong> on desktop → <strong>Rewards → Ink Points → Claim</strong> (+500 Day 1; withdrawals no longer deduct points; API excluded).</p>` },
+    { t:"Step 3: 0% Conversion USDT/USDC Multi-M Perps (0.016% Maker)", b:`<p>Transfer USDT/USDC/USDG free to Futures Multi-M (0% conversion fee, 0.5% Haircut). Trade BTC/ETH or promo Stock/Index Perps with <strong>Post-Only</strong> ticked during 2x Boost weeks.</p>` },
+    { t:"Step 4: Tydro / avkBTCx Multi-Dip + $110 kBTC Global +5% Boost", b:`<p>Withdraw $5 ETH on Ink for Gas. Supply top live pool above (USDC + 4.15% APR, kHYPE→USDG, or avkBTCx). Hold ≥$110 kBTC on Ink for +5% global Boost & 57-holder DeFi Maxi role.</p>` },
+    { t:"Step 5: Withdraw xStocks to Ink + Official 2027preview Apps", b:`<p>Withdraw xStocks to Ink (CEX balance earns 0 xPoints!). Do 1 swap on Uniswap(Ink), 1 cheap NFT on OpenSea(Ink), and claim Guild Seeker (584 holders).</p>` }
+  ];
+  const arr = lang === 'zh' ? zhSteps : enSteps;
+  document.getElementById('guideBox').innerHTML = arr.map((s, idx) => `
+    <details class="step" ${idx===0?'open':''}>
+      <summary>${s.t}</summary>
+      <div class="body">${s.b}</div>
+    </details>
+  `).join('');
+}
+
+function applyLang() {
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.getAttribute('data-i18n');
+    if (i18n[lang][k]) el.textContent = i18n[lang][k];
+  });
+  document.getElementById('evList').innerHTML = i18n[lang].events.map(x=>`<li>${x}</li>`).join('');
+  document.getElementById('trapList').innerHTML = i18n[lang].traps.map(x=>`<li>${x}</li>`).join('');
+  if (isLiveSynced) {
+    document.getElementById('liveStatus').textContent = (lang==='zh' ? '● Merkl 实时同步成功 · ' : '● LIVE Merkl Synced · ') + lastSyncStr;
+  }
+  renderLadder();
+  renderPlan();
+  renderGuides();
+}
+
+document.querySelectorAll('#poolFilters .chip').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#poolFilters .chip').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    curFilter = b.dataset.filter;
+    renderLadder();
+  });
+});
+document.querySelectorAll('#assetTabs .tab').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#assetTabs .tab').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    curAsset = b.dataset.asset;
+    renderPlan();
+  });
+});
+document.getElementById('amt').addEventListener('input', renderPlan);
+document.getElementById('refreshBtn').addEventListener('click', fetchLiveMerkl);
+document.getElementById('langToggle').addEventListener('click', () => { lang = lang==='zh'?'en':'zh'; applyLang(); });
+
+applyLang();
+fetchLiveMerkl();
+</script>
+</body>
+</html>
